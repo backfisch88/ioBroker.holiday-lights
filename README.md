@@ -19,6 +19,10 @@ Zone-based light scheduling for ioBroker: Christmas lights, fairy lights in the 
 - Random mode: random window borders, random gaps, probability per switching opportunity, random on duration and min/max switch-ons per window
 - A manual switch is kept until the next scheduled change
 
+## Documentation
+
+[English](docs/documentation.md) | [Deutsch](docs/documentationDe.md)
+
 ## Configuration
 
 1. **Zones**: create zones, pick a function (or create a new one) and/or add datapoints, optionally an extension trigger.

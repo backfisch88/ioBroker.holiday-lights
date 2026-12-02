@@ -1,0 +1,2427 @@
+{
+    "i18n": true,
+    "type": "tabs",
+    "items": {
+        "tabGeneral": {
+            "type": "panel",
+            "label": "General",
+            "items": {
+                "introText": {
+                    "type": "staticText",
+                    "text": "Create zones and profiles first, then assign them in the programs.",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "presenceState": {
+                    "type": "objectId",
+                    "label": "Presence datapoint (true = someone at home)",
+                    "help": "Empty = always present",
+                    "newLine": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 8,
+                    "lg": 6,
+                    "xl": 6
+                }
+            }
+        },
+        "tabZones": {
+            "type": "panel",
+            "label": "Zones",
+            "items": {
+                "zones": {
+                    "type": "accordion",
+                    "label": "Zones",
+                    "titleAttr": "name",
+                    "titleCheckbox": "enabled",
+                    "clone": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "items": [
+                        {
+                            "type": "checkbox",
+                            "attr": "enabled",
+                            "label": "Enabled",
+                            "default": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        },
+                        {
+                            "type": "text",
+                            "attr": "name",
+                            "label": "Name",
+                            "default": "",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "custom",
+                            "attr": "func",
+                            "label": "",
+                            "webComponent": "holidayLightsFunction.json",
+                            "height": 70,
+                            "help": "All members are switched. Created if missing.",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 8,
+                            "lg": 8,
+                            "xl": 8
+                        },
+                        {
+                            "type": "custom",
+                            "attr": "dps",
+                            "label": "Datapoints",
+                            "webComponent": "holidayLightsDatapoints.json",
+                            "height": 60,
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        },
+                        {
+                            "type": "objectId",
+                            "attr": "extendState",
+                            "label": "Extension trigger (e.g. switch)",
+                            "default": "",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "type": "select",
+                            "attr": "extendMode",
+                            "label": "Extension mode",
+                            "default": "atEnd",
+                            "options": [
+                                {
+                                    "value": "atEnd",
+                                    "label": "Only if active at window end"
+                                },
+                                {
+                                    "value": "anytime",
+                                    "label": "Also if switched on later"
+                                }
+                            ],
+                            "hidden": "!data.extendState",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 6,
+                            "lg": 6,
+                            "xl": 6
+                        },
+                        {
+                            "type": "number",
+                            "attr": "extendMinutes",
+                            "label": "Run-on time (minutes)",
+                            "default": 2,
+                            "min": 0,
+                            "max": 1440,
+                            "hidden": "!data.extendState",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "extendUntil",
+                            "label": "Extend at most until",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.extendState",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        }
+                    ]
+                }
+            }
+        },
+        "tabProfiles": {
+            "type": "panel",
+            "label": "Profiles",
+            "items": {
+                "profiles": {
+                    "type": "accordion",
+                    "label": "Profiles",
+                    "titleAttr": "name",
+                    "clone": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "items": [
+                        {
+                            "type": "staticText",
+                            "text": "A window ending before its start continues after midnight. Sun times use the location from the system settings.",
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        },
+                        {
+                            "type": "text",
+                            "attr": "name",
+                            "label": "Name",
+                            "default": "",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "select",
+                            "attr": "mode",
+                            "label": "Mode",
+                            "default": "fixed",
+                            "options": [
+                                {
+                                    "value": "fixed",
+                                    "label": "Fixed windows"
+                                },
+                                {
+                                    "value": "random",
+                                    "label": "Random (presence simulation)"
+                                }
+                            ],
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w1StartType",
+                            "label": "Window 1 from",
+                            "options": [
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "time",
+                            "hidden": "false",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w1Start",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "false || data.w1StartType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w1StartOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "false || !data.w1StartType || data.w1StartType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w1EndType",
+                            "label": "to",
+                            "options": [
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "time",
+                            "hidden": "false || !data.w1StartType",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w1End",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "false || !data.w1StartType || data.w1EndType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w1EndOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "false || !data.w1StartType || data.w1EndType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w2StartType",
+                            "label": "Window 2 from",
+                            "options": [
+                                {
+                                    "value": "",
+                                    "label": "-"
+                                },
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "",
+                            "hidden": "!data.w1StartType",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w2Start",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w1StartType || data.w2StartType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w2StartOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w1StartType || !data.w2StartType || data.w2StartType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w2EndType",
+                            "label": "to",
+                            "options": [
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "time",
+                            "hidden": "!data.w1StartType || !data.w2StartType",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w2End",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w1StartType || !data.w2StartType || data.w2EndType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w2EndOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w1StartType || !data.w2StartType || data.w2EndType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w3StartType",
+                            "label": "Window 3 from",
+                            "options": [
+                                {
+                                    "value": "",
+                                    "label": "-"
+                                },
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "",
+                            "hidden": "!data.w2StartType",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w3Start",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w2StartType || data.w3StartType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w3StartOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w2StartType || !data.w3StartType || data.w3StartType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w3EndType",
+                            "label": "to",
+                            "options": [
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "time",
+                            "hidden": "!data.w2StartType || !data.w3StartType",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w3End",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w2StartType || !data.w3StartType || data.w3EndType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w3EndOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w2StartType || !data.w3StartType || data.w3EndType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w4StartType",
+                            "label": "Window 4 from",
+                            "options": [
+                                {
+                                    "value": "",
+                                    "label": "-"
+                                },
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "",
+                            "hidden": "!data.w3StartType",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w4Start",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w3StartType || data.w4StartType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w4StartOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w3StartType || !data.w4StartType || data.w4StartType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w4EndType",
+                            "label": "to",
+                            "options": [
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "time",
+                            "hidden": "!data.w3StartType || !data.w4StartType",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w4End",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w3StartType || !data.w4StartType || data.w4EndType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w4EndOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w3StartType || !data.w4StartType || data.w4EndType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w5StartType",
+                            "label": "Window 5 from",
+                            "options": [
+                                {
+                                    "value": "",
+                                    "label": "-"
+                                },
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "",
+                            "hidden": "!data.w4StartType",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w5Start",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w4StartType || data.w5StartType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w5StartOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w4StartType || !data.w5StartType || data.w5StartType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w5EndType",
+                            "label": "to",
+                            "options": [
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "time",
+                            "hidden": "!data.w4StartType || !data.w5StartType",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w5End",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w4StartType || !data.w5StartType || data.w5EndType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w5EndOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w4StartType || !data.w5StartType || data.w5EndType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w6StartType",
+                            "label": "Window 6 from",
+                            "options": [
+                                {
+                                    "value": "",
+                                    "label": "-"
+                                },
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "",
+                            "hidden": "!data.w5StartType",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w6Start",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w5StartType || data.w6StartType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w6StartOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w5StartType || !data.w6StartType || data.w6StartType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "w6EndType",
+                            "label": "to",
+                            "options": [
+                                {
+                                    "value": "time",
+                                    "label": "Time"
+                                },
+                                {
+                                    "value": "nightEnd",
+                                    "label": "Night end"
+                                },
+                                {
+                                    "value": "nauticalDawn",
+                                    "label": "Nautical dawn"
+                                },
+                                {
+                                    "value": "dawn",
+                                    "label": "Dawn"
+                                },
+                                {
+                                    "value": "sunrise",
+                                    "label": "Sunrise"
+                                },
+                                {
+                                    "value": "sunriseEnd",
+                                    "label": "Sunrise end"
+                                },
+                                {
+                                    "value": "goldenHourEnd",
+                                    "label": "Golden hour end"
+                                },
+                                {
+                                    "value": "solarNoon",
+                                    "label": "Solar noon"
+                                },
+                                {
+                                    "value": "goldenHour",
+                                    "label": "Golden hour"
+                                },
+                                {
+                                    "value": "sunsetStart",
+                                    "label": "Sunset start"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "Sunset"
+                                },
+                                {
+                                    "value": "dusk",
+                                    "label": "Dusk"
+                                },
+                                {
+                                    "value": "nauticalDusk",
+                                    "label": "Nautical dusk"
+                                },
+                                {
+                                    "value": "night",
+                                    "label": "Night"
+                                },
+                                {
+                                    "value": "nadir",
+                                    "label": "Nadir"
+                                }
+                            ],
+                            "default": "time",
+                            "hidden": "!data.w5StartType || !data.w6StartType",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "timePicker",
+                            "attr": "w6End",
+                            "label": "Time",
+                            "returnFormat": "HH:mm:ss",
+                            "format": "HH:mm",
+                            "views": [
+                                "hours",
+                                "minutes"
+                            ],
+                            "timeSteps": {
+                                "hours": 1,
+                                "minutes": 5
+                            },
+                            "default": "",
+                            "hidden": "!data.w5StartType || !data.w6StartType || data.w6EndType !== 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "number",
+                            "attr": "w6EndOffset",
+                            "label": "Offset (min)",
+                            "min": -720,
+                            "max": 720,
+                            "default": 0,
+                            "hidden": "!data.w5StartType || !data.w6StartType || data.w6EndType === 'time'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "divider",
+                            "attr": "randomLine",
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        },
+                        {
+                            "type": "number",
+                            "attr": "jitter",
+                            "label": "Random offset of start/end (± min)",
+                            "default": 20,
+                            "min": 0,
+                            "max": 720,
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "number",
+                            "attr": "gapMin",
+                            "label": "Gap min (min)",
+                            "default": 10,
+                            "min": 0.1,
+                            "max": 1440,
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": false,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "number",
+                            "attr": "gapMax",
+                            "label": "Gap max (min)",
+                            "default": 30,
+                            "min": 0.1,
+                            "max": 1440,
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": false,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "number",
+                            "attr": "probability",
+                            "label": "Probability (%)",
+                            "default": 70,
+                            "min": 0,
+                            "max": 100,
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": false,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "number",
+                            "attr": "onMin",
+                            "label": "On duration min (s)",
+                            "default": 10,
+                            "min": 1,
+                            "max": 86400,
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "number",
+                            "attr": "onMax",
+                            "label": "On duration max (s)",
+                            "default": 500,
+                            "min": 1,
+                            "max": 86400,
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": false,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "number",
+                            "attr": "countMin",
+                            "label": "Switch on at least",
+                            "default": 1,
+                            "min": 0,
+                            "max": 1000,
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": false,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "number",
+                            "attr": "countMax",
+                            "label": "Switch on at most (0 = unlimited)",
+                            "default": 10,
+                            "min": 0,
+                            "max": 1000,
+                            "hidden": "data.mode !== 'random'",
+                            "newLine": false,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        }
+                    ]
+                }
+            }
+        },
+        "tabPrograms": {
+            "type": "panel",
+            "label": "Programs",
+            "items": {
+                "programsText": {
+                    "type": "staticText",
+                    "text": "Order = priority: if several active programs control the same zone, the upper one wins.",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "programs": {
+                    "type": "accordion",
+                    "label": "Programs",
+                    "titleAttr": "name",
+                    "titleCheckbox": "enabled",
+                    "clone": true,
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "items": [
+                        {
+                            "type": "checkbox",
+                            "attr": "enabled",
+                            "label": "Enabled",
+                            "default": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        },
+                        {
+                            "type": "text",
+                            "attr": "name",
+                            "label": "Name",
+                            "default": "",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "select",
+                            "attr": "activation",
+                            "label": "Active",
+                            "default": "always",
+                            "options": [
+                                {
+                                    "value": "always",
+                                    "label": "Always"
+                                },
+                                {
+                                    "value": "season",
+                                    "label": "Season"
+                                },
+                                {
+                                    "value": "state",
+                                    "label": "While datapoint is true"
+                                }
+                            ],
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "objectId",
+                            "attr": "activationState",
+                            "label": "Activation datapoint",
+                            "default": "",
+                            "hidden": "data.activation !== 'state'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "select",
+                            "attr": "seasonStartType",
+                            "label": "Season start",
+                            "default": "advent1",
+                            "options": [
+                                {
+                                    "value": "advent1",
+                                    "label": "First Sunday of Advent"
+                                },
+                                {
+                                    "value": "date",
+                                    "label": "Date"
+                                }
+                            ],
+                            "hidden": "data.activation !== 'season'",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "select",
+                            "attr": "seasonStartDay",
+                            "label": "Day",
+                            "default": 1,
+                            "options": [
+                                {
+                                    "value": 1,
+                                    "label": "1"
+                                },
+                                {
+                                    "value": 2,
+                                    "label": "2"
+                                },
+                                {
+                                    "value": 3,
+                                    "label": "3"
+                                },
+                                {
+                                    "value": 4,
+                                    "label": "4"
+                                },
+                                {
+                                    "value": 5,
+                                    "label": "5"
+                                },
+                                {
+                                    "value": 6,
+                                    "label": "6"
+                                },
+                                {
+                                    "value": 7,
+                                    "label": "7"
+                                },
+                                {
+                                    "value": 8,
+                                    "label": "8"
+                                },
+                                {
+                                    "value": 9,
+                                    "label": "9"
+                                },
+                                {
+                                    "value": 10,
+                                    "label": "10"
+                                },
+                                {
+                                    "value": 11,
+                                    "label": "11"
+                                },
+                                {
+                                    "value": 12,
+                                    "label": "12"
+                                },
+                                {
+                                    "value": 13,
+                                    "label": "13"
+                                },
+                                {
+                                    "value": 14,
+                                    "label": "14"
+                                },
+                                {
+                                    "value": 15,
+                                    "label": "15"
+                                },
+                                {
+                                    "value": 16,
+                                    "label": "16"
+                                },
+                                {
+                                    "value": 17,
+                                    "label": "17"
+                                },
+                                {
+                                    "value": 18,
+                                    "label": "18"
+                                },
+                                {
+                                    "value": 19,
+                                    "label": "19"
+                                },
+                                {
+                                    "value": 20,
+                                    "label": "20"
+                                },
+                                {
+                                    "value": 21,
+                                    "label": "21"
+                                },
+                                {
+                                    "value": 22,
+                                    "label": "22"
+                                },
+                                {
+                                    "value": 23,
+                                    "label": "23"
+                                },
+                                {
+                                    "value": 24,
+                                    "label": "24"
+                                },
+                                {
+                                    "value": 25,
+                                    "label": "25"
+                                },
+                                {
+                                    "value": 26,
+                                    "label": "26"
+                                },
+                                {
+                                    "value": 27,
+                                    "label": "27"
+                                },
+                                {
+                                    "value": 28,
+                                    "label": "28"
+                                },
+                                {
+                                    "value": 29,
+                                    "label": "29"
+                                },
+                                {
+                                    "value": 30,
+                                    "label": "30"
+                                },
+                                {
+                                    "value": 31,
+                                    "label": "31"
+                                }
+                            ],
+                            "hidden": "data.activation !== 'season' || data.seasonStartType !== 'date'",
+                            "xs": 12,
+                            "sm": 4,
+                            "md": 2,
+                            "lg": 2,
+                            "xl": 2
+                        },
+                        {
+                            "type": "select",
+                            "attr": "seasonStartMonth",
+                            "label": "Month",
+                            "default": 12,
+                            "options": [
+                                {
+                                    "value": 1,
+                                    "label": "January"
+                                },
+                                {
+                                    "value": 2,
+                                    "label": "February"
+                                },
+                                {
+                                    "value": 3,
+                                    "label": "March"
+                                },
+                                {
+                                    "value": 4,
+                                    "label": "April"
+                                },
+                                {
+                                    "value": 5,
+                                    "label": "May"
+                                },
+                                {
+                                    "value": 6,
+                                    "label": "June"
+                                },
+                                {
+                                    "value": 7,
+                                    "label": "July"
+                                },
+                                {
+                                    "value": 8,
+                                    "label": "August"
+                                },
+                                {
+                                    "value": 9,
+                                    "label": "September"
+                                },
+                                {
+                                    "value": 10,
+                                    "label": "October"
+                                },
+                                {
+                                    "value": 11,
+                                    "label": "November"
+                                },
+                                {
+                                    "value": 12,
+                                    "label": "December"
+                                }
+                            ],
+                            "hidden": "data.activation !== 'season' || data.seasonStartType !== 'date'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "select",
+                            "attr": "seasonEndDay",
+                            "label": "Season end",
+                            "default": 6,
+                            "options": [
+                                {
+                                    "value": 1,
+                                    "label": "1"
+                                },
+                                {
+                                    "value": 2,
+                                    "label": "2"
+                                },
+                                {
+                                    "value": 3,
+                                    "label": "3"
+                                },
+                                {
+                                    "value": 4,
+                                    "label": "4"
+                                },
+                                {
+                                    "value": 5,
+                                    "label": "5"
+                                },
+                                {
+                                    "value": 6,
+                                    "label": "6"
+                                },
+                                {
+                                    "value": 7,
+                                    "label": "7"
+                                },
+                                {
+                                    "value": 8,
+                                    "label": "8"
+                                },
+                                {
+                                    "value": 9,
+                                    "label": "9"
+                                },
+                                {
+                                    "value": 10,
+                                    "label": "10"
+                                },
+                                {
+                                    "value": 11,
+                                    "label": "11"
+                                },
+                                {
+                                    "value": 12,
+                                    "label": "12"
+                                },
+                                {
+                                    "value": 13,
+                                    "label": "13"
+                                },
+                                {
+                                    "value": 14,
+                                    "label": "14"
+                                },
+                                {
+                                    "value": 15,
+                                    "label": "15"
+                                },
+                                {
+                                    "value": 16,
+                                    "label": "16"
+                                },
+                                {
+                                    "value": 17,
+                                    "label": "17"
+                                },
+                                {
+                                    "value": 18,
+                                    "label": "18"
+                                },
+                                {
+                                    "value": 19,
+                                    "label": "19"
+                                },
+                                {
+                                    "value": 20,
+                                    "label": "20"
+                                },
+                                {
+                                    "value": 21,
+                                    "label": "21"
+                                },
+                                {
+                                    "value": 22,
+                                    "label": "22"
+                                },
+                                {
+                                    "value": 23,
+                                    "label": "23"
+                                },
+                                {
+                                    "value": 24,
+                                    "label": "24"
+                                },
+                                {
+                                    "value": 25,
+                                    "label": "25"
+                                },
+                                {
+                                    "value": 26,
+                                    "label": "26"
+                                },
+                                {
+                                    "value": 27,
+                                    "label": "27"
+                                },
+                                {
+                                    "value": 28,
+                                    "label": "28"
+                                },
+                                {
+                                    "value": 29,
+                                    "label": "29"
+                                },
+                                {
+                                    "value": 30,
+                                    "label": "30"
+                                },
+                                {
+                                    "value": 31,
+                                    "label": "31"
+                                }
+                            ],
+                            "hidden": "data.activation !== 'season'",
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "select",
+                            "attr": "seasonEndMonth",
+                            "label": "Month",
+                            "default": 1,
+                            "options": [
+                                {
+                                    "value": 1,
+                                    "label": "January"
+                                },
+                                {
+                                    "value": 2,
+                                    "label": "February"
+                                },
+                                {
+                                    "value": 3,
+                                    "label": "March"
+                                },
+                                {
+                                    "value": 4,
+                                    "label": "April"
+                                },
+                                {
+                                    "value": 5,
+                                    "label": "May"
+                                },
+                                {
+                                    "value": 6,
+                                    "label": "June"
+                                },
+                                {
+                                    "value": 7,
+                                    "label": "July"
+                                },
+                                {
+                                    "value": 8,
+                                    "label": "August"
+                                },
+                                {
+                                    "value": 9,
+                                    "label": "September"
+                                },
+                                {
+                                    "value": 10,
+                                    "label": "October"
+                                },
+                                {
+                                    "value": 11,
+                                    "label": "November"
+                                },
+                                {
+                                    "value": 12,
+                                    "label": "December"
+                                }
+                            ],
+                            "hidden": "data.activation !== 'season'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 3,
+                            "lg": 3,
+                            "xl": 3
+                        },
+                        {
+                            "type": "select",
+                            "attr": "presenceMode",
+                            "label": "Presence",
+                            "default": "present",
+                            "options": [
+                                {
+                                    "value": "always",
+                                    "label": "Ignore presence"
+                                },
+                                {
+                                    "value": "present",
+                                    "label": "Only when someone is at home"
+                                },
+                                {
+                                    "value": "absent",
+                                    "label": "Only when nobody is at home"
+                                }
+                            ],
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "select",
+                            "attr": "absenceAction",
+                            "label": "On absence",
+                            "default": "off",
+                            "options": [
+                                {
+                                    "value": "off",
+                                    "label": "Switch off"
+                                },
+                                {
+                                    "value": "pause",
+                                    "label": "Pause"
+                                }
+                            ],
+                            "hidden": "data.presenceMode !== 'present'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "number",
+                            "attr": "absenceDelay",
+                            "label": "Delay (minutes)",
+                            "default": 0,
+                            "min": 0,
+                            "max": 1440,
+                            "hidden": "data.presenceMode === 'always'",
+                            "xs": 12,
+                            "sm": 6,
+                            "md": 4,
+                            "lg": 4,
+                            "xl": 4
+                        },
+                        {
+                            "type": "custom",
+                            "attr": "zones",
+                            "label": "Zones",
+                            "webComponent": "holidayLightsZones.json",
+                            "height": 80,
+                            "settings": {
+                                "zoneNames": "${JSON.stringify((globalData && globalData.zones || []).filter(e => e && e.name).map(e => e.name))}",
+                                "profileNames": "${JSON.stringify((globalData && globalData.profiles || []).filter(e => e && e.name).map(e => e.name))}"
+                            },
+                            "newLine": true,
+                            "xs": 12,
+                            "sm": 12,
+                            "md": 12,
+                            "lg": 12,
+                            "xl": 12
+                        }
+                    ]
+                }
+            }
+        },
+        "tabExceptions": {
+            "type": "panel",
+            "label": "Exceptions",
+            "items": {
+                "exceptionsText": {
+                    "type": "staticText",
+                    "text": "The day is handled like the selected weekday while the datapoint is true or a calendar entry containing all keywords covers the day. The first matching exception wins.",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "exceptions": {
+                    "type": "table",
+                    "label": "",
+                    "xs": 12,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12,
+                    "items": [
+                        {
+                            "type": "checkbox",
+                            "attr": "enabled",
+                            "title": "Active",
+                            "width": "6%",
+                            "default": true
+                        },
+                        {
+                            "type": "text",
+                            "attr": "name",
+                            "title": "Name",
+                            "width": "14%",
+                            "default": ""
+                        },
+                        {
+                            "type": "select",
+                            "attr": "source",
+                            "title": "Source",
+                            "width": "11%",
+                            "default": "state",
+                            "options": [
+                                {
+                                    "value": "state",
+                                    "label": "Datapoint"
+                                },
+                                {
+                                    "value": "calendar",
+                                    "label": "Calendar (ical)"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "objectId",
+                            "attr": "sourceId",
+                            "title": "Datapoint / ical data.table",
+                            "width": "24%",
+                            "default": ""
+                        },
+                        {
+                            "type": "text",
+                            "attr": "keywords",
+                            "title": "Keywords (comma separated)",
+                            "width": "15%",
+                            "default": ""
+                        },
+                        {
+                            "type": "select",
+                            "attr": "target",
+                            "title": "Handle like",
+                            "width": "12%",
+                            "default": "sat",
+                            "options": [
+                                {
+                                    "value": "mon",
+                                    "label": "Monday"
+                                },
+                                {
+                                    "value": "tue",
+                                    "label": "Tuesday"
+                                },
+                                {
+                                    "value": "wed",
+                                    "label": "Wednesday"
+                                },
+                                {
+                                    "value": "thu",
+                                    "label": "Thursday"
+                                },
+                                {
+                                    "value": "fri",
+                                    "label": "Friday"
+                                },
+                                {
+                                    "value": "sat",
+                                    "label": "Saturday"
+                                },
+                                {
+                                    "value": "sun",
+                                    "label": "Sunday"
+                                },
+                                {
+                                    "value": "off",
+                                    "label": "Everything off"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "selectSendTo",
+                            "attr": "zones",
+                            "label": "",
+                            "command": "getNames",
+                            "jsonData": "{\"kind\":\"zones\",\"names\":${JSON.stringify((globalData && globalData.zones || []).filter(e => e && e.name).map(e => e.name))}}",
+                            "noTranslation": true,
+                            "default": [],
+                            "title": "Zones (empty = all)",
+                            "width": "18%",
+                            "multiple": true
+                        }
+                    ]
+                }
+            }
+        }
+    }
+}

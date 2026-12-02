@@ -1,0 +1,8 @@
+{
+    "manifestVersion": 1,
+    "tag": "holiday-lights-datapoints",
+    "name": { "en": "Datapoints of a zone", "de": "Datenpunkte einer Zone" },
+    "module": "holidayLightsDatapoints.js",
+    "size": { "width": 400, "height": 60 },
+    "settings": { "type": "panel", "items": {} }
+}

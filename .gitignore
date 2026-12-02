@@ -1,0 +1,8 @@
+node_modules/
+.dev-server/
+.idea/
+*.tgz
+*.zip
+*.log
+.DS_Store
+CLAUDE.md

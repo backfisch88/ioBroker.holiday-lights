@@ -1,0 +1,57 @@
+{
+    "name": "iobroker.holiday-lights",
+    "version": "0.1.0",
+    "description": "Zone-based light scheduling with programs, day profiles, exceptions, presence and random presence simulation",
+    "author": {
+        "name": "backfisch88"
+    },
+    "homepage": "https://github.com/backfisch88/ioBroker.holiday-lights",
+    "license": "MIT",
+    "keywords": [
+        "ioBroker",
+        "christmas",
+        "lights",
+        "schedule",
+        "presence simulation",
+        "vacation"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/backfisch88/ioBroker.holiday-lights.git"
+    },
+    "bugs": {
+        "url": "https://github.com/backfisch88/ioBroker.holiday-lights/issues"
+    },
+    "engines": {
+        "node": ">=22"
+    },
+    "dependencies": {
+        "@iobroker/adapter-core": "^3.4.3",
+        "suncalc": "^2.1.4"
+    },
+    "devDependencies": {
+        "@alcalzone/release-script": "^5.2.1",
+        "@alcalzone/release-script-plugin-iobroker": "^5.2.0",
+        "@alcalzone/release-script-plugin-license": "^5.2.2",
+        "@alcalzone/release-script-plugin-manual-review": "^5.2.0",
+        "@iobroker/eslint-config": "^2.3.4",
+        "@iobroker/testing": "^6.3.4",
+        "mocha": "^12.0.3"
+    },
+    "main": "main.js",
+    "files": [
+        "admin/",
+        "lib/",
+        "io-package.json",
+        "LICENSE",
+        "main.js"
+    ],
+    "scripts": {
+        "test:unit": "mocha test/unit.test.js --exit",
+        "test:package": "mocha test/package.js --exit",
+        "test:integration": "mocha test/integration.js --exit",
+        "test": "npm run test:unit && npm run test:package",
+        "lint": "eslint .",
+        "release": "release-script"
+    }
+}

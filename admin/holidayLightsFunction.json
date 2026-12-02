@@ -1,0 +1,8 @@
+{
+    "manifestVersion": 1,
+    "tag": "holiday-lights-function",
+    "name": { "en": "Function of a zone", "de": "Funktion einer Zone" },
+    "module": "holidayLightsFunction.js",
+    "size": { "width": 400, "height": 70 },
+    "settings": { "type": "panel", "items": {} }
+}

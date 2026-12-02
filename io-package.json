@@ -1,0 +1,97 @@
+{
+    "common": {
+        "name": "holiday-lights",
+        "version": "0.1.0",
+        "news": {
+            "0.1.0": {
+                "en": "Initial release",
+                "de": "Erste Version",
+                "ru": "Первый выпуск",
+                "pt": "Versão inicial",
+                "nl": "Eerste release",
+                "fr": "Version initiale",
+                "it": "Prima versione",
+                "es": "Versión inicial",
+                "pl": "Pierwsze wydanie",
+                "uk": "Перший випуск",
+                "zh-cn": "首次发布"
+            }
+        },
+        "titleLang": {
+            "en": "Holiday Lights",
+            "de": "Holiday Lights",
+            "ru": "Holiday Lights",
+            "pt": "Holiday Lights",
+            "nl": "Holiday Lights",
+            "fr": "Holiday Lights",
+            "it": "Holiday Lights",
+            "es": "Holiday Lights",
+            "pl": "Holiday Lights",
+            "uk": "Holiday Lights",
+            "zh-cn": "Holiday Lights"
+        },
+        "desc": {
+            "en": "Zone-based light scheduling with programs, day profiles, exceptions, presence and random presence simulation",
+            "de": "Zonenbasierte Lichtsteuerung mit Programmen, Tagesprofilen, Ausnahmen, Anwesenheit und zufälliger Anwesenheitssimulation",
+            "ru": "Зональное управление освещением с программами, дневными профилями, исключениями, присутствием и случайной имитацией присутствия",
+            "pt": "Agendamento de iluminação por zonas com programas, perfis diários, exceções, presença e simulação aleatória de presença",
+            "nl": "Zonegebaseerde lichtplanning met programma's, dagprofielen, uitzonderingen, aanwezigheid en willekeurige aanwezigheidssimulatie",
+            "fr": "Planification de l'éclairage par zones avec programmes, profils journaliers, exceptions, présence et simulation aléatoire de présence",
+            "it": "Programmazione delle luci per zone con programmi, profili giornalieri, eccezioni, presenza e simulazione casuale di presenza",
+            "es": "Programación de luces por zonas con programas, perfiles diarios, excepciones, presencia y simulación aleatoria de presencia",
+            "pl": "Strefowe sterowanie oświetleniem z programami, profilami dziennymi, wyjątkami, obecnością i losową symulacją obecności",
+            "uk": "Зональне керування освітленням із програмами, денними профілями, винятками, присутністю та випадковою імітацією присутності",
+            "zh-cn": "基于区域的灯光调度，支持程序、每日配置、例外、在家检测和随机在家模拟"
+        },
+        "authors": [
+            "backfisch88"
+        ],
+        "keywords": [
+            "christmas",
+            "lights",
+            "schedule",
+            "presence simulation",
+            "vacation"
+        ],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "holiday-lights.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/backfisch88/ioBroker.holiday-lights/main/admin/holiday-lights.png",
+        "readme": "https://github.com/backfisch88/ioBroker.holiday-lights/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "mode": "daemon",
+        "type": "lighting",
+        "compact": true,
+        "connectionType": "none",
+        "dataSource": "none",
+        "messagebox": true,
+        "adminUI": {
+            "config": "json"
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=6.0.11"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=8.3.15"
+            }
+        ]
+    },
+    "native": {
+        "presenceState": "",
+        "zones": [],
+        "profiles": [],
+        "programs": [],
+        "exceptions": [],
+        "targets": []
+    },
+    "objects": [],
+    "instanceObjects": []
+}

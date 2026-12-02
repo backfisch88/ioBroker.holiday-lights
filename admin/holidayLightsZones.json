@@ -1,0 +1,18 @@
+{
+    "manifestVersion": 1,
+    "tag": "holiday-lights-zones",
+    "name": { "en": "Zones of a program", "de": "Zonen eines Programms" },
+    "description": {
+        "en": "Zones with their profiles per weekday, each one foldable",
+        "de": "Zonen mit ihren Profilen pro Wochentag, einzeln aufklappbar"
+    },
+    "module": "holidayLightsZones.js",
+    "size": { "width": 600, "height": 120 },
+    "settings": {
+        "type": "panel",
+        "items": {
+            "zoneNames": { "type": "text", "label": "Zone names (JSON)", "default": "[]" },
+            "profileNames": { "type": "text", "label": "Profile names (JSON)", "default": "[]" }
+        }
+    }
+}

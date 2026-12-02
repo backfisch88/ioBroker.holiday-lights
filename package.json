@@ -3,7 +3,8 @@
     "version": "0.1.0",
     "description": "Zone-based light scheduling with programs, day profiles, exceptions, presence and random presence simulation",
     "author": {
-        "name": "backfisch88"
+        "name": "Henrik Schönhofen",
+        "email": "henrik.schoenhofen@gmx.de"
     },
     "homepage": "https://github.com/backfisch88/ioBroker.holiday-lights",
     "license": "MIT",

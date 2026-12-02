@@ -44,7 +44,7 @@
             "zh-cn": "基于区域的灯光调度，支持程序、每日配置、例外、在家检测和随机在家模拟"
         },
         "authors": [
-            "backfisch88"
+            "Henrik Schönhofen <henrik.schoenhofen@gmx.de>"
         ],
         "keywords": [
             "christmas",

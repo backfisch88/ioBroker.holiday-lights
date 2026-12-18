@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "holiday-lights",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "news": {
+            "0.1.1": {
+                "en": "Repository checker fixes",
+                "de": "Korrekturen für den Repository-Checker",
+                "ru": "Исправления по результатам проверки репозитория",
+                "pt": "Correções do verificador de repositório",
+                "nl": "Reparaties voor de repository-checker",
+                "fr": "Corrections du vérificateur de dépôt",
+                "it": "Correzioni del controllo del repository",
+                "es": "Correcciones del verificador de repositorio",
+                "pl": "Poprawki po sprawdzeniu repozytorium",
+                "uk": "Виправлення за результатами перевірки репозиторію",
+                "zh-cn": "修复仓库检查问题"
+            },
             "0.1.0": {
                 "en": "Initial release",
                 "de": "Erste Version",

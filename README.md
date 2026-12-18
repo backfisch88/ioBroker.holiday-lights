@@ -65,6 +65,9 @@ The window starts e.g. at 09:52. At every opportunity the light is switched on w
 
 ### **WORK IN PROGRESS**
 
+### 0.1.1 (2026-12-18)
+- (backfisch88) Repository checker fixes
+
 ### 0.1.0 (2026-12-02)
 - (backfisch88) Initial release
 

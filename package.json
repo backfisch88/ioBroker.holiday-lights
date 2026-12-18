@@ -1,6 +1,6 @@
 {
     "name": "iobroker.holiday-lights",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Zone-based light scheduling with programs, day profiles, exceptions, presence and random presence simulation",
     "author": {
         "name": "Henrik Schönhofen",
@@ -36,8 +36,7 @@
         "@alcalzone/release-script-plugin-license": "^5.2.2",
         "@alcalzone/release-script-plugin-manual-review": "^5.2.0",
         "@iobroker/eslint-config": "^2.3.4",
-        "@iobroker/testing": "^6.3.4",
-        "mocha": "^12.0.3"
+        "@iobroker/testing": "^6.3.4"
     },
     "main": "main.js",
     "files": [

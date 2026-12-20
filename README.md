@@ -70,8 +70,7 @@ The window starts e.g. at 09:52. At every opportunity the light is switched on w
 - (backfisch88) Functions are no longer created by the adapter, legacy migration removed
 - (backfisch88) Function list shows member count, log lists found datapoints
 
-### 0.1.0 (2026-12-02)
-- (backfisch88) Initial release
+Older changes can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 ## License
 

@@ -26,7 +26,7 @@ Jede Zone schaltet unabhängig von den anderen.
 |---|---|
 | Aktiviert | Zone ein-/ausschalten |
 | Name | Name der Zone, wird in den Programmen ausgewählt |
-| Funktion (Enum) | Vorhandene Funktion wählen oder *(neue Funktion)* mit Namen anlegen. Alle Mitglieder werden geschaltet. Eine fehlende Funktion wird angelegt |
+| Funktion (Enum) | Vorhandene Funktion wählen. Alle Mitglieder werden geschaltet. Der Adapter legt keine Funktionen an, vorher im Admin erstellen |
 | Datenpunkte | Einzelne Datenpunkte. Geräte und Kanäle werden auf ihren einzigen Schalter aufgelöst |
 | Verlängerung durch (z. B. Schalter) | Datenpunkt, der die Zone nach dem Zeitfenster anlässt |
 | Verlängerungsmodus | *Nur wenn bei Fensterende aktiv* oder *Auch bei späterem Einschalten* |

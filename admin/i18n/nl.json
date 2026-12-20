@@ -9,7 +9,7 @@
     "Zones": "Zones",
     "Enabled": "Ingeschakeld",
     "Name": "Naam",
-    "All members are switched. Created if missing.": "Alle leden worden geschakeld. Wordt aangemaakt indien afwezig.",
+    "All members are switched.": "Alle leden worden geschakeld.",
     "Datapoints": "Datapunten",
     "Extension trigger (e.g. switch)": "Verlenging door (bijv. schakelaar)",
     "Extension mode": "Verlengingsmodus",

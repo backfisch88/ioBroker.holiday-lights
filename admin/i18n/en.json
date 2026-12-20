@@ -9,7 +9,7 @@
     "Zones": "Zones",
     "Enabled": "Enabled",
     "Name": "Name",
-    "All members are switched. Created if missing.": "All members are switched. Created if missing.",
+    "All members are switched.": "All members are switched.",
     "Datapoints": "Datapoints",
     "Extension trigger (e.g. switch)": "Extension trigger (e.g. switch)",
     "Extension mode": "Extension mode",

@@ -5,7 +5,6 @@ const time = require('../lib/time');
 const { planRandomWindow, normalizeRandomParams } = require('../lib/random');
 const { normalizeConfig, toId, OFF, TIME, timesText } = require('../lib/config');
 const { Scheduler } = require('../lib/scheduler');
-const { migrateNative } = require('../lib/migrate');
 const { applyExtension } = require('../lib/extension');
 const { parseIcalTable, calendarMatches } = require('../lib/calendar');
 
@@ -87,54 +86,6 @@ const NATIVE = {
             keywords: 'Schließzeit, Kita am Lachengraben',
             target: 'sat',
             zones: [],
-        },
-        { enabled: true, name: 'Alex krank', source: 'state', sourceId: 'sick', target: 'sat', zones: ['Alex'] },
-    ],
-};
-
-// Legacy text format (0.1.0)
-const LEGACY = {
-    presenceState: 'presence.present',
-    zones: [
-        { enabled: true, name: 'Baum', extendState: 'tv.active', extendMinutes: 2, extendMode: 'atEnd' },
-        { enabled: true, name: 'Flur' },
-        { enabled: true, name: 'Kayo' },
-        { enabled: true, name: 'Alex' },
-    ],
-    targets: [{ zone: 'Baum', stateId: 'plug.baum' }],
-    profiles: [
-        { name: 'Kita-Tag', mode: 'fixed', windows: '07:00-07:30, 13:00-19:00' },
-        { name: 'Frei', mode: 'fixed', windows: '07:00-19:00' },
-        { name: 'Tagsüber', mode: 'fixed', windows: 'sunrise-sunset' },
-    ],
-    programs: [
-        { enabled: true, name: 'Urlaub', activation: 'state', activationState: 'vacation', presenceMode: 'absent' },
-        {
-            enabled: true,
-            name: 'Weihnachten',
-            activation: 'season',
-            seasonStart: 'advent1',
-            seasonEnd: '06.01',
-            presenceMode: 'present',
-            absenceAction: 'pause',
-        },
-    ],
-    schedules: [
-        { program: 'Weihnachten', zone: 'Baum', days: 'daily', times: '07:00-22:00' },
-        { program: 'Weihnachten', zone: 'Flur', days: 'daily', profile: 'Tagsüber' },
-        { program: 'Weihnachten', zone: 'Kayo', days: 'daily', profile: 'Frei' },
-        { program: 'Weihnachten', zone: 'Alex', days: 'daily', profile: 'Frei' },
-        { program: 'Weihnachten', zone: 'Alex', days: 'weekdays', profile: 'Kita-Tag' },
-        { program: 'Urlaub', zone: 'Kayo', days: 'daily', times: '18:00-23:00' },
-    ],
-    exceptions: [
-        {
-            enabled: true,
-            name: 'Kita-Urlaub',
-            source: 'calendar',
-            sourceId: 'ical.3.data.table',
-            keywords: 'Schließzeit, Kita am Lachengraben',
-            target: 'sat',
         },
         { enabled: true, name: 'Alex krank', source: 'state', sourceId: 'sick', target: 'sat', zones: ['Alex'] },
     ],
@@ -303,27 +254,6 @@ describe('config', () => {
         assert.strictEqual(dated.seasonStart(2026).getTime(), at(2026, 12, 1));
     });
 
-    it('still accepts the 0.1.0 text format with the same result', () => {
-        const a = new Scheduler(normalizeConfig(NATIVE), COORDS);
-        const b = new Scheduler(normalizeConfig(LEGACY), COORDS);
-        const status = new Map([
-            ['weihnachten', { active: true, paused: false }],
-            ['urlaub', { active: false, paused: false }],
-        ]);
-        const seen = new Set();
-        for (const ts of [at(2026, 12, 2, 7, 15), at(2026, 12, 2, 10), at(2026, 12, 5, 10), at(2026, 12, 2, 21)]) {
-            for (const zone of normalizeConfig(NATIVE).zones) {
-                assert.strictEqual(
-                    a.evaluateZone(zone, ts, ctxWith(), status).desired,
-                    b.evaluateZone(zone, ts, ctxWith(), status).desired,
-                    `${zone.id} ${new Date(ts).toISOString()}`,
-                );
-                seen.add(a.evaluateZone(zone, ts, ctxWith(), status).desired);
-            }
-        }
-        assert.deepStrictEqual([...seen].sort(), [false, true]);
-    });
-
     it('normalizes names to ids', () => {
         assert.strictEqual(toId('Tagsüber Flur'), 'tagsueber_flur');
         assert.strictEqual(toId(' Weihnachten! '), 'weihnachten');
@@ -332,108 +262,26 @@ describe('config', () => {
     it('reports invalid rows without failing', () => {
         const cfg = normalizeConfig({
             zones: [{ name: 'A' }, { name: 'a' }],
-            schedules: [{ program: 'X', zone: 'A', times: '1-2' }],
-            profiles: [{ name: 'Bad', windows: 'foo' }],
         });
         assert.strictEqual(cfg.zones.length, 1);
-        assert.strictEqual(cfg.errors.length, 3);
-    });
-});
-
-describe('migration from 0.1.0', () => {
-    it('converts the text format into admin fields with the same schedule', () => {
-        const m = migrateNative(LEGACY);
-        assert.ok(m);
-        assert.deepStrictEqual(m.notes, []);
-        assert.deepStrictEqual(m.native.schedules, []);
-        const frei = m.native.profiles.find(p => p.name === 'Frei');
-        assert.strictEqual(frei.windows, undefined);
-        assert.strictEqual(frei.w1Start, '07:00:00');
-        const day = m.native.profiles.find(p => p.name === 'Tagsüber');
-        assert.strictEqual(day.w1StartType, 'sunrise');
-        // inline times become a profile of their own
-        assert.ok(m.native.profiles.find(p => p.name === 'Weihnachten Baum'));
-        const xmas = m.native.programs.find(p => p.name === 'Weihnachten');
-        assert.strictEqual(xmas.seasonStartType, 'advent1');
-        assert.strictEqual(xmas.seasonEndDay, 6);
-        assert.strictEqual(xmas.seasonEndMonth, 1);
-        assert.deepStrictEqual(xmas.zones[3], { zone: 'Alex', days: 'split', weekdays: 'Kita-Tag', weekend: 'Frei' });
-        assert.deepStrictEqual(normalizeConfig(m.native).errors, []);
-        assert.strictEqual(migrateNative(m.native), null);
-        assert.strictEqual(migrateNative(NATIVE), null);
-
-        const a = new Scheduler(normalizeConfig(m.native), COORDS);
-        const b = new Scheduler(normalizeConfig(LEGACY), COORDS);
-        const status = new Map([
-            ['weihnachten', { active: true, paused: false }],
-            ['urlaub', { active: true, paused: false }],
-        ]);
-        for (let ts = at(2026, 12, 1); ts < at(2026, 12, 8); ts += 13 * MIN) {
-            for (const zone of normalizeConfig(LEGACY).zones) {
-                assert.strictEqual(
-                    a.evaluateZone(zone, ts, ctxWith(), status).desired,
-                    b.evaluateZone(zone, ts, ctxWith(), status).desired,
-                );
-            }
-        }
-    });
-
-    it('maps mixed day rules to single days and keeps "off"', () => {
-        const m = migrateNative({
-            zones: [{ name: 'A', extendUntil: '7:30' }],
-            profiles: [{ name: 'P', windows: '07:00-08:00' }],
-            programs: [{ name: 'Prog' }],
-            schedules: [
-                { program: 'Prog', zone: 'A', days: 'daily', profile: 'P' },
-                { program: 'Prog', zone: 'A', days: 'wed', times: '' },
-            ],
-            exceptions: [{ name: 'E', sourceId: 'x', target: 'sat', zones: 'A, B' }],
-        });
-        const prog = m.native.programs[0];
-        assert.strictEqual(prog.zones[0].days, 'single');
-        assert.strictEqual(prog.zones[0].wed, OFF);
-        assert.strictEqual(prog.zones[0].thu, 'P');
-        assert.strictEqual(m.native.zones[0].extendUntil, '07:30:00');
-        assert.deepStrictEqual(m.native.exceptions[0].zones, ['A', 'B']);
+        assert.strictEqual(cfg.errors.length, 1);
     });
 });
 
 describe('datapoints, functions and own times', () => {
-    it('reads the datapoint list and migrates the old table and fields', () => {
-        assert.deepStrictEqual(normalizeConfig(NATIVE).zones[0].stateIds, ['plug.baum']);
-        const m = migrateNative({
-            zones: [{ name: 'A', dp1: 'x', dp3: 'w' }],
-            targets: [
-                { zone: 'A', stateId: 'x' },
-                { zone: 'A', stateId: 'y' },
-                { zone: 'B', stateId: 'z' },
-            ],
-        });
-        assert.deepStrictEqual(m.native.zones[0].dps, ['x', 'y', 'w']);
-        assert.strictEqual(m.native.zones[0].dp1, undefined);
-        assert.deepStrictEqual(m.native.targets, []);
-        assert.strictEqual(m.notes.length, 1);
-        assert.deepStrictEqual(normalizeConfig(LEGACY).zones[0].stateIds, ['plug.baum']);
-        assert.strictEqual(migrateNative(m.native), null);
-    });
-
-    it('creates a new function from its name', () => {
+    it('reads the datapoint list and the function id', () => {
         const z = normalizeConfig({
             zones: [
-                { name: 'A', func: { id: '__new__', name: 'Weihnachten Baum' } },
-                { name: 'B', func: { id: 'enum.functions.x', name: '' } },
-                { name: 'C', func: { id: '__new__', name: '' } },
-                { name: 'D', enumId: '__new__', enumName: 'Alt' },
+                { name: 'A', dps: ['a.b', ' a.b ', 'c.d', ''], func: { id: 'enum.functions.tree' } },
+                { name: 'B', dps: { 0: 'x.y' } },
+                { name: 'C', func: { id: '' } },
             ],
         }).zones;
-        assert.deepStrictEqual(
-            z.map(e => e.enumId),
-            ['enum.functions.weihnachten_baum', 'enum.functions.x', '', 'enum.functions.alt'],
-        );
-        assert.strictEqual(z[0].enumName, 'Weihnachten Baum');
-        const m = migrateNative({ zones: [{ name: 'A', enumId: 'enum.functions.x', enumName: '' }] });
-        assert.deepStrictEqual(m.native.zones[0].func, { id: 'enum.functions.x', name: '' });
-        assert.strictEqual(m.native.zones[0].enumId, undefined);
+        assert.deepStrictEqual(z[0].stateIds, ['a.b', 'c.d']);
+        assert.strictEqual(z[0].enumId, 'enum.functions.tree');
+        assert.deepStrictEqual(z[1].stateIds, ['x.y']);
+        assert.strictEqual(z[1].enumId, '');
+        assert.strictEqual(z[2].enumId, '');
     });
 
     it('uses own time windows of a zone instead of a profile', () => {
@@ -474,69 +322,6 @@ describe('datapoints, functions and own times', () => {
                 .schedules.length,
             1,
         );
-    });
-});
-
-describe('migration from 0.2.x', () => {
-    it('turns the flat zone fields into a zones list', () => {
-        const flat = {
-            zones: [{ name: 'A' }, { name: 'B' }],
-            profiles: [{ name: 'P', w1StartType: 'time', w1Start: '07:00:00', w1EndType: 'time', w1End: '08:00:00' }],
-            programs: [
-                {
-                    name: 'Prog',
-                    editZone: 2,
-                    z1Zone: 'A',
-                    z1Days: 'daily',
-                    z1Daily: 'P',
-                    z1Open: true,
-                    z3Zone: 'B',
-                    z3Days: 'split',
-                    z3Weekdays: 'P',
-                    z3Weekend: OFF,
-                },
-            ],
-        };
-        const m = migrateNative(flat);
-        const prog = m.native.programs[0];
-        assert.deepStrictEqual(prog.zones, [
-            {
-                zone: 'A',
-                days: 'daily',
-                daily: 'P',
-                weekdays: '',
-                weekend: '',
-                mon: '',
-                tue: '',
-                wed: '',
-                thu: '',
-                fri: '',
-                sat: '',
-                sun: '',
-            },
-            {
-                zone: 'B',
-                days: 'split',
-                daily: '',
-                weekdays: 'P',
-                weekend: OFF,
-                mon: '',
-                tue: '',
-                wed: '',
-                thu: '',
-                fri: '',
-                sat: '',
-                sun: '',
-            },
-        ]);
-        assert.deepStrictEqual(
-            Object.keys(prog).filter(k => /^z\d|editZone/.test(k)),
-            [],
-        );
-        assert.deepStrictEqual(normalizeConfig(m.native).errors, []);
-        assert.strictEqual(migrateNative(m.native), null);
-        // the flat format is still understood without migration
-        assert.strictEqual(normalizeConfig(flat).schedules.length, 3);
     });
 });
 

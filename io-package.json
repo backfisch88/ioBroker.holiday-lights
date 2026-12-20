@@ -4,17 +4,17 @@
         "version": "0.1.1",
         "news": {
             "0.1.1": {
-                "en": "Repository checker fixes",
-                "de": "Korrekturen für den Repository-Checker",
-                "ru": "Исправления по результатам проверки репозитория",
-                "pt": "Correções do verificador de repositório",
-                "nl": "Reparaties voor de repository-checker",
-                "fr": "Corrections du vérificateur de dépôt",
-                "it": "Correzioni del controllo del repository",
-                "es": "Correcciones del verificador de repositorio",
-                "pl": "Poprawki po sprawdzeniu repozytorium",
-                "uk": "Виправлення за результатами перевірки репозиторію",
-                "zh-cn": "修复仓库检查问题"
+                "en": "Repository checker fixes; functions are no longer created by the adapter; legacy migration removed; function list shows member count; log lists found datapoints",
+                "de": "Korrekturen für den Repository-Checker; Funktionen werden nicht mehr vom Adapter angelegt; alte Migration entfernt; Funktionsliste zeigt Anzahl der Mitglieder; Log nennt gefundene Datenpunkte",
+                "ru": "Исправления по результатам проверки репозитория; адаптер больше не создаёт функции; удалена старая миграция; в списке функций показано число участников; в логе перечислены найденные точки данных",
+                "pt": "Correções do verificador de repositório; funções não são mais criadas pelo adaptador; migração antiga removida; lista de funções mostra o número de membros; o log lista os pontos de dados encontrados",
+                "nl": "Reparaties voor de repository-checker; functies worden niet meer door de adapter aangemaakt; oude migratie verwijderd; functielijst toont aantal leden; log toont gevonden datapunten",
+                "fr": "Corrections du vérificateur de dépôt ; les fonctions ne sont plus créées par l’adaptateur ; ancienne migration supprimée ; la liste des fonctions affiche le nombre de membres ; le journal liste les points de données trouvés",
+                "it": "Correzioni del controllo del repository; le funzioni non vengono più create dall’adattatore; vecchia migrazione rimossa; l’elenco funzioni mostra il numero di membri; il log elenca i datapoint trovati",
+                "es": "Correcciones del verificador de repositorio; el adaptador ya no crea funciones; migración antigua eliminada; la lista de funciones muestra el número de miembros; el registro lista los puntos de datos encontrados",
+                "pl": "Poprawki po sprawdzeniu repozytorium; adapter nie tworzy już funkcji; usunięto starą migrację; lista funkcji pokazuje liczbę członków; log wymienia znalezione punkty danych",
+                "uk": "Виправлення за результатами перевірки репозиторію; адаптер більше не створює функції; видалено стару міграцію; у списку функцій показано кількість учасників; у лозі перелічено знайдені точки даних",
+                "zh-cn": "修复仓库检查问题；适配器不再创建功能；移除旧版迁移；功能列表显示成员数量；日志列出找到的数据点"
             },
             "0.1.0": {
                 "en": "Initial release",
@@ -102,8 +102,7 @@
         "zones": [],
         "profiles": [],
         "programs": [],
-        "exceptions": [],
-        "targets": []
+        "exceptions": []
     },
     "objects": [],
     "instanceObjects": []

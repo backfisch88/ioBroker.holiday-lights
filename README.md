@@ -25,7 +25,7 @@ Zone-based light scheduling for ioBroker: Christmas lights, fairy lights in the 
 
 ## Configuration
 
-1. **Zones**: create zones, pick a function (or create a new one) and/or add datapoints, optionally an extension trigger.
+1. **Zones**: create zones, pick a function and/or add datapoints, optionally an extension trigger.
 2. **Profiles**: create the time windows. The next window field appears once the previous one is set.
 3. **Programs**: choose activation and presence behaviour, then add zones with *+ Zone* and open a zone card to set its profiles per day.
 4. **Exceptions**: optional "handle day like …" rules.
@@ -67,6 +67,8 @@ The window starts e.g. at 09:52. At every opportunity the light is switched on w
 
 ### 0.1.1 (2026-12-18)
 - (backfisch88) Repository checker fixes
+- (backfisch88) Functions are no longer created by the adapter, legacy migration removed
+- (backfisch88) Function list shows member count, log lists found datapoints
 
 ### 0.1.0 (2026-12-02)
 - (backfisch88) Initial release

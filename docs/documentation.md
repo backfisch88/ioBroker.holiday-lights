@@ -26,7 +26,7 @@ Every zone switches independently.
 |---|---|
 | Enabled | Switch the zone on/off |
 | Name | Name of the zone, selected in the programs |
-| Function (enum) | Pick an existing function or *(new function)* with a name. All members are switched. A missing function is created |
+| Function (enum) | Pick an existing function. All members are switched. The function is not created by the adapter, create it in the admin first |
 | Datapoints | Single datapoints. Devices and channels are resolved to their single switch |
 | Extension trigger (e.g. switch) | Datapoint that keeps the zone on after its window |
 | Extension mode | *Only if active at window end* or *Also if switched on later* |

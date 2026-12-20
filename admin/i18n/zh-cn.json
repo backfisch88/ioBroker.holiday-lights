@@ -9,7 +9,7 @@
     "Zones": "区域",
     "Enabled": "已启用",
     "Name": "名称",
-    "All members are switched. Created if missing.": "切换所有成员。如不存在则自动创建。",
+    "All members are switched.": "切换所有成员。",
     "Datapoints": "数据点",
     "Extension trigger (e.g. switch)": "延长触发（如开关）",
     "Extension mode": "延长模式",

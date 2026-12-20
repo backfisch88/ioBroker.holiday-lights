@@ -210,7 +210,7 @@ const config = {
                             label: '',
                             webComponent: 'holidayLightsFunction.json',
                             height: 70,
-                            help: 'All members are switched. Created if missing.',
+                            help: 'All members are switched.',
                             newLine: true,
                             xs: 12,
                             sm: 12,

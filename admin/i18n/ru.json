@@ -9,7 +9,7 @@
     "Zones": "Зоны",
     "Enabled": "Включено",
     "Name": "Имя",
-    "All members are switched. Created if missing.": "Переключаются все участники. Создаётся при отсутствии.",
+    "All members are switched.": "Переключаются все участники.",
     "Datapoints": "Точки данных",
     "Extension trigger (e.g. switch)": "Продление по (напр. выключатель)",
     "Extension mode": "Режим продления",

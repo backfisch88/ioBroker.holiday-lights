@@ -9,7 +9,7 @@
     "Zones": "Zones",
     "Enabled": "Activé",
     "Name": "Nom",
-    "All members are switched. Created if missing.": "Tous les membres sont commutés. Créé s'il n'existe pas.",
+    "All members are switched.": "Tous les membres sont commutés.",
     "Datapoints": "Points de données",
     "Extension trigger (e.g. switch)": "Prolongation par (ex. interrupteur)",
     "Extension mode": "Mode de prolongation",

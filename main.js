@@ -2,7 +2,6 @@
 
 const utils = require('@iobroker/adapter-core');
 const { normalizeConfig, OFF } = require('./lib/config');
-const { migrateNative } = require('./lib/migrate');
 const { Scheduler, isOn } = require('./lib/scheduler');
 const { applyExtension } = require('./lib/extension');
 const { parseIcalTable } = require('./lib/calendar');
@@ -48,16 +47,6 @@ class HolidayLights extends utils.Adapter {
     // ------------------------------------------------------------------
 
     async onReady() {
-        const migrated = migrateNative(this.config);
-        if (migrated) {
-            for (const note of migrated.notes) {
-                this.log.warn(`Configuration migration: ${note}`);
-            }
-            this.log.info('Configuration converted to the new format - restarting');
-            await this.updateConfig(migrated.native);
-            return;
-        }
-
         this.cfg = normalizeConfig(this.config);
         for (const err of this.cfg.errors) {
             this.log.warn(`Configuration: ${err}`);
@@ -67,7 +56,6 @@ class HolidayLights extends utils.Adapter {
         this.scheduler = new Scheduler(this.cfg, coords);
 
         await this.createObjects();
-        await this.ensureEnums();
         await this.restoreControlStates();
 
         await this.subscribeStatesAsync('control.*');
@@ -267,27 +255,6 @@ class HolidayLights extends utils.Adapter {
         }
 
         await this.setStateAsync('info.configErrors', this.cfg.errors.join('\n'), true);
-    }
-
-    async ensureEnums() {
-        for (const z of this.cfg.zones) {
-            if (!z.enumId) {
-                continue;
-            }
-            if (!/^enum\.[^.]+\.[^.]+/.test(z.enumId)) {
-                this.log.warn(`Zone "${z.name}": "${z.enumId}" is not a valid enum id`);
-                continue;
-            }
-            const obj = await this.getForeignObjectAsync(z.enumId);
-            if (!obj) {
-                await this.setForeignObjectNotExistsAsync(z.enumId, {
-                    type: 'enum',
-                    common: { name: z.enumName || z.name, members: [] },
-                    native: {},
-                });
-                this.log.info(`Created enum ${z.enumId} for zone "${z.name}"`);
-            }
-        }
     }
 
     async restoreControlStates() {
@@ -702,6 +669,9 @@ class HolidayLights extends utils.Adapter {
         if (zone.enumId) {
             try {
                 const en = await this.getForeignObjectAsync(zone.enumId);
+                if (!en) {
+                    this.warnOnce(`Zone "${zone.name}": function ${zone.enumId} not found - create it in the admin`);
+                }
                 const members = (en && en.common && en.common.members) || [];
                 candidates.push(...members);
             } catch (e) {
@@ -745,7 +715,7 @@ class HolidayLights extends utils.Adapter {
                     }
                 } else {
                     this.warnOnce(
-                        `Zone "${zone.name}": no unique switch datapoint below ${id} (${switches.length} found) - please assign the datapoint directly`,
+                        `Zone "${zone.name}": no unique switch datapoint below ${id} (${switches.length} found${switches.length ? `: ${switches.join(', ')}` : ''}) - please assign the datapoint directly`,
                     );
                 }
             }

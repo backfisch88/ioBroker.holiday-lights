@@ -33,8 +33,6 @@ export default {
         "Add datapoint": "Add datapoint",
         "Delete datapoint": "Delete datapoint",
         "Select datapoint": "Select datapoint",
-        "(new function)": "(new function)",
-        "Name of the new function": "Name of the new function",
         "Function (enum)": "Function (enum)"
     },
     "de": {
@@ -70,8 +68,6 @@ export default {
         "Add datapoint": "Datenpunkt hinzufügen",
         "Delete datapoint": "Datenpunkt entfernen",
         "Select datapoint": "Datenpunkt auswählen",
-        "(new function)": "(neue Funktion)",
-        "Name of the new function": "Name der neuen Funktion",
         "Function (enum)": "Funktion (Enum)"
     },
     "ru": {
@@ -107,8 +103,6 @@ export default {
         "Add datapoint": "Добавить точку данных",
         "Delete datapoint": "Удалить точку данных",
         "Select datapoint": "Выбрать точку данных",
-        "(new function)": "(новая функция)",
-        "Name of the new function": "Название новой функции",
         "Function (enum)": "Функция (enum)"
     },
     "pt": {
@@ -144,8 +138,6 @@ export default {
         "Add datapoint": "Adicionar ponto de dados",
         "Delete datapoint": "Remover ponto de dados",
         "Select datapoint": "Selecionar ponto de dados",
-        "(new function)": "(nova função)",
-        "Name of the new function": "Nome da nova função",
         "Function (enum)": "Função (enum)"
     },
     "nl": {
@@ -181,8 +173,6 @@ export default {
         "Add datapoint": "Datapunt toevoegen",
         "Delete datapoint": "Datapunt verwijderen",
         "Select datapoint": "Datapunt kiezen",
-        "(new function)": "(nieuwe functie)",
-        "Name of the new function": "Naam van de nieuwe functie",
         "Function (enum)": "Functie (enum)"
     },
     "fr": {
@@ -218,8 +208,6 @@ export default {
         "Add datapoint": "Ajouter un point de données",
         "Delete datapoint": "Supprimer le point de données",
         "Select datapoint": "Choisir un point de données",
-        "(new function)": "(nouvelle fonction)",
-        "Name of the new function": "Nom de la nouvelle fonction",
         "Function (enum)": "Fonction (enum)"
     },
     "it": {
@@ -255,8 +243,6 @@ export default {
         "Add datapoint": "Aggiungi datapoint",
         "Delete datapoint": "Rimuovi datapoint",
         "Select datapoint": "Seleziona datapoint",
-        "(new function)": "(nuova funzione)",
-        "Name of the new function": "Nome della nuova funzione",
         "Function (enum)": "Funzione (enum)"
     },
     "es": {
@@ -292,8 +278,6 @@ export default {
         "Add datapoint": "Añadir punto de datos",
         "Delete datapoint": "Quitar punto de datos",
         "Select datapoint": "Seleccionar punto de datos",
-        "(new function)": "(nueva función)",
-        "Name of the new function": "Nombre de la nueva función",
         "Function (enum)": "Función (enum)"
     },
     "pl": {
@@ -329,8 +313,6 @@ export default {
         "Add datapoint": "Dodaj punkt danych",
         "Delete datapoint": "Usuń punkt danych",
         "Select datapoint": "Wybierz punkt danych",
-        "(new function)": "(nowa funkcja)",
-        "Name of the new function": "Nazwa nowej funkcji",
         "Function (enum)": "Funkcja (enum)"
     },
     "uk": {
@@ -366,8 +348,6 @@ export default {
         "Add datapoint": "Додати точку даних",
         "Delete datapoint": "Видалити точку даних",
         "Select datapoint": "Вибрати точку даних",
-        "(new function)": "(нова функція)",
-        "Name of the new function": "Назва нової функції",
         "Function (enum)": "Функція (enum)"
     },
     "zh-cn": {
@@ -403,8 +383,6 @@ export default {
         "Add datapoint": "添加数据点",
         "Delete datapoint": "移除数据点",
         "Select datapoint": "选择数据点",
-        "(new function)": "（新功能）",
-        "Name of the new function": "新功能名称",
         "Function (enum)": "功能 (enum)"
     }
 };

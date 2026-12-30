@@ -1,7 +1,7 @@
 'use strict';
 
 const utils = require('@iobroker/adapter-core');
-const { normalizeConfig, OFF } = require('./lib/config');
+const { normalizeConfig } = require('./lib/config');
 const { Scheduler, isOn } = require('./lib/scheduler');
 const { applyExtension } = require('./lib/extension');
 const { parseIcalTable } = require('./lib/calendar');
@@ -238,8 +238,16 @@ class HolidayLights extends utils.Adapter {
         }
 
         // Remove zones/programs that no longer exist in the configuration
-        const zoneIds = new Set(this.cfg.zones.map(z => z.id));
-        const programIds = new Set(this.cfg.programs.map(p => p.id));
+        // Disabled entries keep their objects (saved mode, history settings)
+        const keep = new Set(this.cfg.disabledIds || []);
+        const zoneIds = new Set([
+            ...this.cfg.zones.map(z => z.id),
+            ...[...keep].filter(k => k.startsWith('zone:')).map(k => k.slice(5)),
+        ]);
+        const programIds = new Set([
+            ...this.cfg.programs.map(p => p.id),
+            ...[...keep].filter(k => k.startsWith('program:')).map(k => k.slice(8)),
+        ]);
         const objects = await this.getAdapterObjectsAsync();
         for (const fullId of Object.keys(objects)) {
             const rel = fullId.substring(this.namespace.length + 1);
@@ -249,6 +257,19 @@ class HolidayLights extends utils.Adapter {
             }
             const known = m[1] === 'zones' ? zoneIds : programIds;
             if (!known.has(m[2])) {
+                const custom = Object.keys(objects).filter(
+                    o =>
+                        o.startsWith(`${fullId}.`) &&
+                        objects[o].common &&
+                        objects[o].common.custom &&
+                        Object.keys(objects[o].common.custom).length,
+                );
+                if (custom.length) {
+                    this.warnOnce(
+                        `Objects of "${m[2]}" are not used any more but have custom settings (e.g. history) - not deleted: ${fullId}`,
+                    );
+                    continue;
+                }
                 this.log.info(`Removing objects of deleted ${m[1] === 'zones' ? 'zone' : 'program'} "${m[2]}"`);
                 await this.delObjectAsync(rel, { recursive: true });
             }
@@ -317,6 +338,7 @@ class HolidayLights extends utils.Adapter {
             if (rel === 'control.resync') {
                 this.log.info('Resynchronization requested');
                 await this.run(true);
+                await this.setStateAsync(rel, state.val, true);
             } else if (rel === 'control.pause') {
                 this.paused = isOn(state.val);
                 await this.setStateAsync(rel, this.paused, true);
@@ -337,6 +359,9 @@ class HolidayLights extends utils.Adapter {
             return;
         }
         if (this.watchedIds.has(id)) {
+            if (!state.ack && !this.cfg.acceptUnacknowledged) {
+                return;
+            }
             const back = id === this.cfg.presenceState && isOn(state.val);
             if (back) {
                 this.log.info('Presence detected - resynchronizing lights');
@@ -355,19 +380,15 @@ class HolidayLights extends utils.Adapter {
             return;
         }
         if (obj.command === 'getNames') {
-            // Names from the (possibly unsaved) admin form plus the saved config
+            // Zone names from the (possibly unsaved) admin form plus the saved config
             const msg = obj.message && typeof obj.message === 'object' ? obj.message : {};
-            const kind = ['zones', 'profiles', 'programs'].includes(msg.kind) ? msg.kind : '';
-            const saved = kind && Array.isArray(this.config[kind]) ? this.config[kind].map(e => e && e.name) : [];
+            const saved = Array.isArray(this.config.zones) ? this.config.zones.map(e => e && e.name) : [];
             const unique = new Set(
                 [...(Array.isArray(msg.names) ? msg.names : []), ...saved]
                     .map(n => String(n || '').trim())
                     .filter(Boolean),
             );
             const names = [{ label: '-', value: '' }];
-            if (msg.off) {
-                names.push({ label: '(off)', value: OFF });
-            }
             unique.forEach(n => names.push({ label: n, value: n }));
             this.sendTo(obj.from, obj.command, names, obj.callback);
         }
@@ -421,7 +442,8 @@ class HolidayLights extends utils.Adapter {
         const states = new Map();
         for (const id of this.watchedIds) {
             try {
-                states.set(id, await this.getForeignStateAsync(id));
+                const st = await this.getForeignStateAsync(id);
+                states.set(id, st && !st.ack && !this.cfg.acceptUnacknowledged ? null : st);
             } catch (e) {
                 this.warnOnce(`Cannot read ${id}: ${e.message}`);
             }

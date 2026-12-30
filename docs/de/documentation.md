@@ -1,6 +1,6 @@
 # Dokumentation
 
-[English](documentation.md)
+[English](../en/documentation.md)
 
 ## Aufbau
 
@@ -17,6 +17,7 @@ Dazu kommen **Allgemein** (Anwesenheit) und **Ausnahmen**.
 | Einstellung | Beschreibung |
 |---|---|
 | Anwesenheits-Datenpunkt | `true` = jemand zu Hause. Leer = immer anwesend |
+| Auch unbestätigte Werte akzeptieren | Aus: nur vom schreibenden Adapter bestätigte Werte (`ack=true`) zählen für Anwesenheit, Programme und Ausnahmen. An: auch von Skripten oder Visualisierungen geschriebene Werte (`ack=false`) |
 
 ## Zonen
 

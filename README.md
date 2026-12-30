@@ -21,7 +21,7 @@ Zone-based light scheduling for ioBroker: Christmas lights, fairy lights in the 
 
 ## Documentation
 
-[English](docs/documentation.md) | [Deutsch](docs/documentationDe.md)
+[English](docs/en/documentation.md) | [Deutsch](docs/de/documentation.md)
 
 ## Configuration
 
@@ -65,10 +65,16 @@ The window starts e.g. at 09:52. At every opportunity the light is switched on w
 
 ### **WORK IN PROGRESS**
 
+### 0.1.2 (2026-12-30)
+- (backfisch88) Foreign states need ack=true, option "Also accept unconfirmed values"
+- (backfisch88) Disabled zones and programs keep their objects, objects with custom settings are never deleted
+- (backfisch88) Added common.docs and translations, resync is acknowledged
+
 ### 0.1.1 (2026-12-18)
 - (backfisch88) Repository checker fixes
 - (backfisch88) Functions are no longer created by the adapter, legacy migration removed
 - (backfisch88) Function list shows member count, log lists found datapoints
+
 
 Older changes can be found in [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 

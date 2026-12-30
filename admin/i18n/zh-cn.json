@@ -6,6 +6,8 @@
     "Create zones and profiles first, then assign them in the programs.": "请先创建区域和配置文件，然后在程序中分配它们。",
     "Presence datapoint (true = someone at home)": "在家数据点（true = 有人在家）",
     "Empty = always present": "留空 = 始终在家",
+    "Also accept unconfirmed values": "同时接受未确认的值",
+    "Values written by scripts or visualizations (ack=false) are used for presence, programs and exceptions": "脚本或可视化写入的值（ack=false）用于在家状态、程序和例外",
     "Zones": "区域",
     "Enabled": "已启用",
     "Name": "名称",

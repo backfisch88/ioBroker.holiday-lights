@@ -6,6 +6,8 @@
     "Create zones and profiles first, then assign them in the programs.": "Maak eerst zones en profielen aan en wijs ze daarna toe in de programma's.",
     "Presence datapoint (true = someone at home)": "Aanwezigheidsdatapunt (true = iemand thuis)",
     "Empty = always present": "Leeg = altijd aanwezig",
+    "Also accept unconfirmed values": "Ook onbevestigde waarden accepteren",
+    "Values written by scripts or visualizations (ack=false) are used for presence, programs and exceptions": "Waarden geschreven door scripts of visualisaties (ack=false) worden gebruikt voor aanwezigheid, programma’s en uitzonderingen",
     "Zones": "Zones",
     "Enabled": "Ingeschakeld",
     "Name": "Naam",

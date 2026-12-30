@@ -1,6 +1,6 @@
 # Documentation
 
-[Deutsch](documentationDe.md)
+[Deutsch](../de/documentation.md)
 
 ## Structure
 
@@ -17,6 +17,7 @@ Plus **General** (presence) and **Exceptions**.
 | Setting | Description |
 |---|---|
 | Presence datapoint (true = someone at home) | `true` = someone is at home. Empty = always present |
+| Also accept unconfirmed values | Off: only values confirmed by the writing adapter (`ack=true`) count for presence, programs and exceptions. On: values written by scripts or visualizations (`ack=false`) count too |
 
 ## Zones
 

@@ -1,8 +1,26 @@
 {
     "manifestVersion": 1,
     "tag": "holiday-lights-function",
-    "name": { "en": "Function of a zone", "de": "Funktion einer Zone" },
+    "name": {
+        "en": "Function of a zone",
+        "de": "Funktion einer Zone",
+        "ru": "Функция зоны",
+        "pt": "Função de uma zona",
+        "nl": "Functie van een zone",
+        "fr": "Fonction d’une zone",
+        "it": "Funzione di una zona",
+        "es": "Función de una zona",
+        "pl": "Funkcja strefy",
+        "uk": "Функція зони",
+        "zh-cn": "区域的功能"
+    },
     "module": "holidayLightsFunction.js",
-    "size": { "width": 400, "height": 70 },
-    "settings": { "type": "panel", "items": {} }
+    "size": {
+        "width": 400,
+        "height": 70
+    },
+    "settings": {
+        "type": "panel",
+        "items": {}
+    }
 }

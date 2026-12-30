@@ -6,6 +6,8 @@
     "Create zones and profiles first, then assign them in the programs.": "Сначала создайте зоны и профили, затем назначьте их в программах.",
     "Presence datapoint (true = someone at home)": "Точка данных присутствия (true = кто-то дома)",
     "Empty = always present": "Пусто = всегда присутствует",
+    "Also accept unconfirmed values": "Принимать также неподтверждённые значения",
+    "Values written by scripts or visualizations (ack=false) are used for presence, programs and exceptions": "Значения, записанные скриптами или визуализацией (ack=false), используются для присутствия, программ и исключений",
     "Zones": "Зоны",
     "Enabled": "Включено",
     "Name": "Имя",

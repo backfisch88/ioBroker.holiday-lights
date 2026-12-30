@@ -188,6 +188,17 @@ const config = {
                     lg: 6,
                     xl: 6,
                 },
+                acceptUnacknowledged: {
+                    type: 'checkbox',
+                    label: 'Also accept unconfirmed values',
+                    help: 'Values written by scripts or visualizations (ack=false) are used for presence, programs and exceptions',
+                    newLine: true,
+                    xs: 12,
+                    sm: 12,
+                    md: 8,
+                    lg: 6,
+                    xl: 6,
+                },
             },
         },
         tabZones: {

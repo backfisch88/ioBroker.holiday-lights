@@ -1,18 +1,50 @@
 {
     "manifestVersion": 1,
     "tag": "holiday-lights-zones",
-    "name": { "en": "Zones of a program", "de": "Zonen eines Programms" },
+    "name": {
+        "en": "Zones of a program",
+        "de": "Zonen eines Programms",
+        "ru": "Зоны программы",
+        "pt": "Zonas de um programa",
+        "nl": "Zones van een programma",
+        "fr": "Zones d’un programme",
+        "it": "Zone di un programma",
+        "es": "Zonas de un programa",
+        "pl": "Strefy programu",
+        "uk": "Зони програми",
+        "zh-cn": "程序的区域"
+    },
     "description": {
         "en": "Zones with their profiles per weekday, each one foldable",
-        "de": "Zonen mit ihren Profilen pro Wochentag, einzeln aufklappbar"
+        "de": "Zonen mit ihren Profilen pro Wochentag, einzeln aufklappbar",
+        "ru": "Зоны с профилями по дням недели, каждая сворачивается",
+        "pt": "Zonas com os seus perfis por dia da semana, cada uma recolhível",
+        "nl": "Zones met hun profielen per weekdag, elk afzonderlijk uitklapbaar",
+        "fr": "Zones avec leurs profils par jour de la semaine, repliables une à une",
+        "it": "Zone con i loro profili per giorno della settimana, ciascuna comprimibile",
+        "es": "Zonas con sus perfiles por día de la semana, cada una plegable",
+        "pl": "Strefy z profilami dla każdego dnia tygodnia, każdą można zwinąć",
+        "uk": "Зони з профілями за днями тижня, кожну можна згорнути",
+        "zh-cn": "按星期设置配置文件的区域，可逐个折叠"
     },
     "module": "holidayLightsZones.js",
-    "size": { "width": 600, "height": 120 },
+    "size": {
+        "width": 600,
+        "height": 120
+    },
     "settings": {
         "type": "panel",
         "items": {
-            "zoneNames": { "type": "text", "label": "Zone names (JSON)", "default": "[]" },
-            "profileNames": { "type": "text", "label": "Profile names (JSON)", "default": "[]" }
+            "zoneNames": {
+                "type": "text",
+                "label": "Zone names (JSON)",
+                "default": "[]"
+            },
+            "profileNames": {
+                "type": "text",
+                "label": "Profile names (JSON)",
+                "default": "[]"
+            }
         }
     }
 }

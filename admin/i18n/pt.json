@@ -6,6 +6,8 @@
     "Create zones and profiles first, then assign them in the programs.": "Crie primeiro zonas e perfis e depois atribua-os nos programas.",
     "Presence datapoint (true = someone at home)": "Ponto de dados de presença (true = alguém em casa)",
     "Empty = always present": "Vazio = sempre presente",
+    "Also accept unconfirmed values": "Aceitar também valores não confirmados",
+    "Values written by scripts or visualizations (ack=false) are used for presence, programs and exceptions": "Valores escritos por scripts ou visualizações (ack=false) são usados para presença, programas e exceções",
     "Zones": "Zonas",
     "Enabled": "Ativado",
     "Name": "Nome",

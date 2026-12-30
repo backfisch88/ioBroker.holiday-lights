@@ -1,8 +1,21 @@
 {
     "common": {
         "name": "holiday-lights",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "news": {
+            "0.1.2": {
+                "en": "Foreign states need ack=true (option to accept unconfirmed values); disabled zones keep their objects; objects with custom settings are not deleted; docs and translations added",
+                "de": "Fremde Datenpunkte brauchen ack=true (Option für unbestätigte Werte); deaktivierte Zonen behalten ihre Objekte; Objekte mit Custom-Einstellungen werden nicht gelöscht; Doku und Übersetzungen ergänzt",
+                "ru": "Чужие состояния требуют ack=true (опция для неподтверждённых значений); отключённые зоны сохраняют объекты; объекты с custom-настройками не удаляются; добавлены документация и переводы",
+                "pt": "Estados externos exigem ack=true (opção para valores não confirmados); zonas desativadas mantêm os seus objetos; objetos com configurações custom não são apagados; documentação e traduções adicionadas",
+                "nl": "Externe states vereisen ack=true (optie voor onbevestigde waarden); uitgeschakelde zones behouden hun objecten; objecten met custom-instellingen worden niet verwijderd; documentatie en vertalingen toegevoegd",
+                "fr": "Les états externes exigent ack=true (option pour les valeurs non confirmées) ; les zones désactivées conservent leurs objets ; les objets avec réglages custom ne sont pas supprimés ; documentation et traductions ajoutées",
+                "it": "Gli stati esterni richiedono ack=true (opzione per valori non confermati); le zone disattivate mantengono i loro oggetti; gli oggetti con impostazioni custom non vengono eliminati; aggiunte documentazione e traduzioni",
+                "es": "Los estados externos requieren ack=true (opción para valores no confirmados); las zonas desactivadas conservan sus objetos; los objetos con ajustes custom no se eliminan; documentación y traducciones añadidas",
+                "pl": "Obce stany wymagają ack=true (opcja dla niepotwierdzonych wartości); wyłączone strefy zachowują obiekty; obiekty z ustawieniami custom nie są usuwane; dodano dokumentację i tłumaczenia",
+                "uk": "Чужі стани вимагають ack=true (опція для непідтверджених значень); вимкнені зони зберігають об’єкти; об’єкти з custom-налаштуваннями не видаляються; додано документацію та переклади",
+                "zh-cn": "外部状态需要 ack=true（可选接受未确认的值）；停用的区域保留其对象；带有 custom 设置的对象不会被删除；新增文档和翻译"
+            },
             "0.1.1": {
                 "en": "Repository checker fixes; functions are no longer created by the adapter; legacy migration removed; function list shows member count; log lists found datapoints",
                 "de": "Korrekturen für den Repository-Checker; Funktionen werden nicht mehr vom Adapter angelegt; alte Migration entfernt; Funktionsliste zeigt Anzahl der Mitglieder; Log nennt gefundene Datenpunkte",
@@ -75,6 +88,14 @@
         "enabled": true,
         "extIcon": "https://raw.githubusercontent.com/backfisch88/ioBroker.holiday-lights/main/admin/holiday-lights.png",
         "readme": "https://github.com/backfisch88/ioBroker.holiday-lights/blob/main/README.md",
+        "docs": {
+            "en": [
+                "docs/en/documentation.md"
+            ],
+            "de": [
+                "docs/de/documentation.md"
+            ]
+        },
         "loglevel": "info",
         "tier": 3,
         "mode": "daemon",
@@ -99,6 +120,7 @@
     },
     "native": {
         "presenceState": "",
+        "acceptUnacknowledged": false,
         "zones": [],
         "profiles": [],
         "programs": [],

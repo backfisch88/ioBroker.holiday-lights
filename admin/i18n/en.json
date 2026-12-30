@@ -6,6 +6,8 @@
     "Create zones and profiles first, then assign them in the programs.": "Create zones and profiles first, then assign them in the programs.",
     "Presence datapoint (true = someone at home)": "Presence datapoint (true = someone at home)",
     "Empty = always present": "Empty = always present",
+    "Also accept unconfirmed values": "Also accept unconfirmed values",
+    "Values written by scripts or visualizations (ack=false) are used for presence, programs and exceptions": "Values written by scripts or visualizations (ack=false) are used for presence, programs and exceptions",
     "Zones": "Zones",
     "Enabled": "Enabled",
     "Name": "Name",

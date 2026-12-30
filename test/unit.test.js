@@ -268,6 +268,25 @@ describe('config', () => {
     });
 });
 
+describe('foreign state options', () => {
+    it('accepts unconfirmed values only when switched on', () => {
+        assert.strictEqual(normalizeConfig({}).acceptUnacknowledged, false);
+        assert.strictEqual(normalizeConfig({ acceptUnacknowledged: true }).acceptUnacknowledged, true);
+    });
+
+    it('lists disabled zones and programs so that their objects are kept', () => {
+        const c = normalizeConfig({
+            zones: [{ name: 'Tree', enabled: false }, { name: 'Porch' }],
+            programs: [{ name: 'Old', enabled: false }],
+        });
+        assert.deepStrictEqual(c.disabledIds.sort(), ['program:old', 'zone:tree']);
+        assert.deepStrictEqual(
+            c.zones.map(z => z.id),
+            ['porch'],
+        );
+    });
+});
+
 describe('datapoints, functions and own times', () => {
     it('reads the datapoint list and the function id', () => {
         const z = normalizeConfig({

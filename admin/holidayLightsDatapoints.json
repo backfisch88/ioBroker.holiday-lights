@@ -1,8 +1,26 @@
 {
     "manifestVersion": 1,
     "tag": "holiday-lights-datapoints",
-    "name": { "en": "Datapoints of a zone", "de": "Datenpunkte einer Zone" },
+    "name": {
+        "en": "Datapoints of a zone",
+        "de": "Datenpunkte einer Zone",
+        "ru": "Точки данных зоны",
+        "pt": "Pontos de dados de uma zona",
+        "nl": "Datapunten van een zone",
+        "fr": "Points de données d’une zone",
+        "it": "Datapoint di una zona",
+        "es": "Puntos de datos de una zona",
+        "pl": "Punkty danych strefy",
+        "uk": "Точки даних зони",
+        "zh-cn": "区域的数据点"
+    },
     "module": "holidayLightsDatapoints.js",
-    "size": { "width": 400, "height": 60 },
-    "settings": { "type": "panel", "items": {} }
+    "size": {
+        "width": 400,
+        "height": 60
+    },
+    "settings": {
+        "type": "panel",
+        "items": {}
+    }
 }
